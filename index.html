@@ -571,6 +571,11 @@
           }
 
           const h = p.hero;
+          console.log(p.battleTag, h.name, {
+          itemKeys: Object.keys(h.items || {}),
+          items: h.items,
+          legendaryPowers: h.legendaryPowers
+          });
           const stats = h.stats || {};
           const items = h.items || {};
           const activeSkills = (h.skills?.active || []).map(s => s.skill).filter(Boolean);
