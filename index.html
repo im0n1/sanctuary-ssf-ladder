@@ -3,189 +3,431 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sanctuary SSF Ladder</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Sanctuary SSF Ladder — Character Sheet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0a09;
-      --card: #161311;
-      --border: #3a2d1f;
-      --gold: #d4af37;
+      --bg: #080706;
+      --panel: #14110e;
+      --panel-2: #1c1713;
+      --border: #3d2f20;
+      --gold: #c9a23f;
       --gold-bright: #f5d77f;
       --blue-glow: #58c4dc;
-      --text: #e6dfd5;
-      --muted: #9a8f82;
+      --green: #2ecc71;
+      --orange: #e67e22;
+      --text: #e8e0d5;
+      --muted: #9e9182;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background: radial-gradient(circle at top, #1d1713 0%, var(--bg) 70%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(201, 162, 63, 0.12), transparent 55%),
+        radial-gradient(circle at top, #1d1712 0%, var(--bg) 75%);
       color: var(--text);
       font-family: 'Inter', sans-serif;
       min-height: 100vh;
-      padding: 28px 20px;
+      padding: 24px 18px 40px;
     }
+
     header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
+
     h1 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      letter-spacing: 4px;
+      font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+      letter-spacing: 3.5px;
       color: var(--blue-glow);
-      text-shadow: 0 0 18px rgba(88, 196, 220, 0.45);
+      text-shadow: 0 0 18px rgba(88, 196, 220, 0.4);
     }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 20px;
-      max-width: 1440px;
+      max-width: 1600px;
       margin: 0 auto;
     }
+
     .card {
-      background: linear-gradient(180deg, #1d1815 0%, var(--card) 100%);
+      background: linear-gradient(180deg, #1b1612 0%, var(--panel) 100%);
       border: 2px solid var(--border);
       border-radius: 8px;
-      padding: 18px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.75), inset 0 0 20px rgba(212,175,55,0.05);
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
       display: flex;
       flex-direction: column;
       gap: 14px;
+      position: relative;
     }
+
     .card.leader {
-      border-color: var(--gold);
-      box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 26px rgba(245, 215, 127, 0.22), 0 12px 32px rgba(0, 0, 0, 0.85);
     }
+
+    .rank-badge {
+      position: absolute;
+      top: -11px;
+      left: 14px;
+      background: #231b12;
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
     .tag-bar {
       text-align: center;
       font-family: 'Cinzel', serif;
       font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 1.5px;
+      font-size: 1rem;
+      letter-spacing: 1.4px;
       color: var(--gold-bright);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+      padding-bottom: 8px;
+      padding-top: 4px;
     }
-    .hero-banner {
+
+    .hero-top {
       display: flex;
       align-items: center;
-      gap: 12px;
-      background: rgba(0,0,0,0.35);
-      padding: 10px;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid #2b2117;
       border-radius: 6px;
-      border: 1px solid #292017;
+      padding: 10px;
     }
+
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
     .portrait {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 6px;
       border: 1px solid var(--gold);
+      background: #090807;
       object-fit: cover;
-      background: #000;
     }
-    .hero-meta h2 {
+
+    .hero-name {
       font-family: 'Cinzel', serif;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: #fff;
     }
-    .hero-meta span {
-      font-size: 0.8rem;
+
+    .hero-sub {
+      font-size: 0.78rem;
       color: var(--muted);
       text-transform: capitalize;
+      margin-top: 2px;
     }
-    .stats {
-      text-align: center;
-      background: rgba(0,0,0,0.3);
-      border: 1px solid #292017;
-      border-radius: 6px;
-      padding: 12px 8px;
+
+    .paragon-box {
+      text-align: right;
     }
-    .paragon {
+
+    .paragon-label {
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    .paragon-val {
       font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--gold-bright);
-      margin-bottom: 6px;
     }
-    .stat-row {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 4px;
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
+      align-items: start;
     }
-    .stat-row strong {
-      display: block;
-      font-size: 1.05rem;
-      color: var(--text);
+
+    @media (max-width: 520px) {
+      .sheet-grid {
+        grid-template-columns: 1fr;
+      }
     }
+
+    .paperdoll {
+      background: rgba(8, 7, 6, 0.7);
+      border: 1px solid #2c2218;
+      border-radius: 6px;
+      padding: 10px;
+    }
+
     .section-title {
       font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
-      letter-spacing: 1.5px;
+      font-size: 0.72rem;
+      letter-spacing: 1.4px;
       color: var(--gold);
       text-align: center;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .gear-grid {
+
+    /* D3-inspired inventory layout */
+    .doll-layout {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
-    .item-slot {
+
+    .slot {
       aspect-ratio: 1 / 1;
-      background: #0e0c0a;
-      border: 1px solid #33271b;
+      background: #0d0b09;
+      border: 1px solid #35281b;
       border-radius: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
     }
-    .item-slot.green { border-color: #2e8b3c; box-shadow: inset 0 0 8px rgba(46,139,60,0.45); }
-    .item-slot.orange { border-color: #c86d1f; box-shadow: inset 0 0 8px rgba(200,109,31,0.45); }
-    .item-slot img { width: 88%; height: 88%; object-fit: contain; }
-    .skills-row {
+
+    .slot:hover {
+      transform: scale(1.04);
+      border-color: var(--gold-bright);
+      z-index: 2;
+    }
+
+    .slot.green {
+      border-color: var(--green);
+      box-shadow: inset 0 0 8px rgba(46, 204, 113, 0.35);
+    }
+
+    .slot.orange {
+      border-color: var(--orange);
+      box-shadow: inset 0 0 8px rgba(230, 126, 34, 0.35);
+    }
+
+    .slot.empty {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .slot.empty:hover {
+      transform: none;
+      border-color: #35281b;
+    }
+
+    .slot img {
+      width: 86%;
+      height: 86%;
+      object-fit: contain;
+    }
+
+    .slot-label {
+      position: absolute;
+      bottom: 2px;
+      right: 3px;
+      font-size: 0.56rem;
+      color: var(--muted);
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+
+    .weapons-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #261d14;
+    }
+
+    .weapons-row .slot {
+      aspect-ratio: 16 / 10;
+    }
+
+    .details-col {
       display: flex;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 10px;
     }
-    .skill-icon {
-      width: 38px;
-      height: 38px;
-      border: 1px solid var(--gold);
+
+    .box {
+      background: rgba(8, 7, 6, 0.65);
+      border: 1px solid #2c2218;
+      border-radius: 6px;
+      padding: 9px 10px;
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 8px;
+      font-size: 0.76rem;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 5px 6px;
       border-radius: 4px;
-      background: #000;
+      border: 1px solid #211912;
     }
+
+    .stat-item span {
+      color: var(--muted);
+      font-size: 0.66rem;
+    }
+
+    .stat-item strong {
+      color: var(--text);
+      font-size: 0.82rem;
+      margin-top: 1px;
+    }
+
+    .acts-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .act-pill {
+      flex: 1;
+      text-align: center;
+      font-size: 0.65rem;
+      padding: 3px 2px;
+      border-radius: 3px;
+      background: #14100d;
+      border: 1px solid #2d2319;
+      color: var(--muted);
+    }
+
+    .act-pill.done {
+      color: var(--gold-bright);
+      border-color: var(--gold);
+      background: rgba(201, 162, 63, 0.14);
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .skill-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      border: 1px solid var(--gold);
+      background: #090807;
+    }
+
+    .skill-icon.passive {
+      border-radius: 50%;
+      border-color: #8c6d3f;
+    }
+
     .cube-row {
       display: flex;
       justify-content: center;
       gap: 8px;
       margin-top: 6px;
     }
+
     .cube-slot {
       width: 34px;
       height: 34px;
-      border: 1px solid #4d6b8a;
       border-radius: 4px;
-      background: #10161d;
+      border: 1px solid #4d6b8a;
+      background: #0d131a;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .cube-slot img { width: 85%; height: 85%; object-fit: contain; }
+
+    .cube-slot img {
+      width: 85%;
+      height: 85%;
+      object-fit: contain;
+    }
+
+    /* Hover Tooltip */
+    #tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      max-width: 330px;
+      background: rgba(12, 10, 8, 0.96);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.9);
+      display: none;
+      font-size: 0.76rem;
+      line-height: 1.38;
+    }
+
+    #tooltip .tt-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    #tooltip .tt-title.green { color: #58e374; }
+    #tooltip .tt-title.orange { color: #ff9c42; }
+    #tooltip .tt-title.default { color: var(--gold-bright); }
+
+    #tooltip .tt-type {
+      color: var(--muted);
+      font-size: 0.7rem;
+      margin-bottom: 6px;
+    }
+
+    #tooltip .tt-affixes {
+      list-style: none;
+      border-top: 1px solid #2b2218;
+      padding-top: 6px;
+      color: #8ea8ff;
+    }
+
+    #tooltip .tt-affixes li {
+      margin-bottom: 3px;
+    }
+
     footer {
-      max-width: 1440px;
-      margin: 20px auto 0;
+      max-width: 1600px;
+      margin: 22px auto 0;
       display: flex;
       justify-content: flex-end;
       align-items: center;
       gap: 10px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
+
     button {
-      background: #1e1813;
+      background: #1d1712;
       color: var(--gold-bright);
       border: 1px solid var(--gold);
       padding: 6px 12px;
@@ -193,29 +435,52 @@
       cursor: pointer;
       font-family: 'Cinzel', serif;
     }
-    button:hover { background: #2d241c; }
+
+    button:hover {
+      background: #2b221a;
+    }
   </style>
 </head>
 <body>
   <header>
     <h1>SANCTUARY SSF LADDER</h1>
+    <div class="subtitle">Hover equipped gear or skills to inspect rolls &amp; build details</div>
   </header>
 
   <main id="board" class="grid">
     <p style="text-align:center; grid-column: 1/-1; color: var(--muted);">Summoning heroes from Sanctuary...</p>
   </main>
 
+  <div id="tooltip"></div>
+
   <footer>
     <span id="updated">LAST UPDATED: --</span>
-    <button onclick="loadLadder()">↻ REFRESH</button>
+    <button onclick="loadLadder(true)">↻ REFRESH</button>
   </footer>
 
   <script>
     const WORKER_URL = "https://d3-ssf-api.rayjncardona.workers.dev";
-    const GEAR_SLOTS = [
-      "head", "shoulders", "neck", "torso", "hands",
-      "bracers", "waist", "legs", "feet", "leftFinger",
-      "rightFinger", "mainHand", "offHand"
+    const tooltipEl = document.getElementById("tooltip");
+
+    // Arranged to echo D3's character sheet layout
+    const ARMOR_JEWELRY_SLOTS = [
+      { key: "shoulders", label: "Shd" },
+      { key: "head", label: "Helm" },
+      { key: "neck", label: "Neck" },
+      { key: "bracers", label: "Wrist" },
+      { key: "torso", label: "Chest" },
+      { key: "leftFinger", label: "Ring" },
+      { key: "hands", label: "Hands" },
+      { key: "waist", label: "Belt" },
+      { key: "rightFinger", label: "Ring" },
+      { key: "legs", label: "Legs" },
+      { key: "feet", label: "Feet" },
+      { key: null, label: "" }
+    ];
+
+    const WEAPON_SLOTS = [
+      { key: "mainHand", label: "Main Hand" },
+      { key: "offHand", label: "Off Hand" }
     ];
 
     function portraitUrl(heroClass, gender) {
@@ -232,10 +497,109 @@
       return `https://blzmedia-a.akamaihd.net/d3/icons/skills/64/${icon}.png`;
     }
 
-    async function loadLadder() {
+    function fmtNum(n) {
+      return Math.round(Number(n || 0)).toLocaleString();
+    }
+
+    function extractAffixLines(item) {
+      const lines = [];
+      const td = item.tooltipData;
+      if (td) {
+        const groups = ["attributes", "primary", "secondary", "passive"];
+        for (const g of groups) {
+          const section = td[g];
+          if (!section) continue;
+          if (Array.isArray(section)) {
+            for (const entry of section) {
+              const text = typeof entry === "string" ? entry : (entry.text || entry.label || "");
+              if (text) lines.push(text.replace(/<[^>]+>/g, ""));
+            }
+          } else if (typeof section === "object") {
+            for (const val of Object.values(section)) {
+              if (Array.isArray(val)) {
+                for (const entry of val) {
+                  const text = typeof entry === "string" ? entry : (entry.text || entry.label || "");
+                  if (text) lines.push(text.replace(/<[^>]+>/g, ""));
+                }
+              }
+            }
+          }
+        }
+      }
+      if (!lines.length && Array.isArray(item.gems)) {
+        item.gems.forEach(g => {
+          if (g?.item?.name) lines.push(`Socket: ${g.item.name}`);
+        });
+      }
+      if (!lines.length) {
+        lines.push("Detailed affix lines not exposed for this item slot.");
+      }
+      return lines.slice(0, 8);
+    }
+
+    function showItemTooltip(e, item) {
+      if (!item) return;
+      const colorClass = item.displayColor === "green" ? "green" : item.displayColor === "orange" ? "orange" : "default";
+      const typeLabel = item.tooltipData?.typeName || item.typeName || "Equipped Item";
+      const affixes = extractAffixLines(item);
+
+      tooltipEl.innerHTML = `
+        <div class="tt-title ${colorClass}">${item.name || "Unknown Item"}</div>
+        <div class="tt-type">${typeLabel}</div>
+        <ul class="tt-affixes">
+          ${affixes.map(line => `<li>• ${line}</li>`).join("")}
+        </ul>
+      `;
+      tooltipEl.style.display = "block";
+      moveTooltip(e);
+    }
+
+    function showSkillTooltip(e, title, subtitle) {
+      tooltipEl.innerHTML = `
+        <div class="tt-title default">${title}</div>
+        ${subtitle ? `<div class="tt-type">${subtitle}</div>` : ""}
+      `;
+      tooltipEl.style.display = "block";
+      moveTooltip(e);
+    }
+
+    function moveTooltip(e) {
+      const pad = 14;
+      const rect = tooltipEl.getBoundingClientRect();
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      if (x + rect.width > window.innerWidth - 10) x = e.clientX - rect.width - pad;
+      if (y + rect.height > window.innerHeight - 10) y = e.clientY - rect.height - pad;
+      tooltipEl.style.left = `${Math.max(8, x)}px`;
+      tooltipEl.style.top = `${Math.max(8, y)}px`;
+    }
+
+    function hideTooltip() {
+      tooltipEl.style.display = "none";
+    }
+
+    function renderActs(progression) {
+      const p = progression || {};
+      const acts = [
+        ["Act I", p.act1],
+        ["Act II", p.act2],
+        ["Act III", p.act3],
+        ["Act IV", p.act4],
+        ["Act V", p.act5]
+      ];
+      return `
+        <div class="acts-row">
+          ${acts.map(([name, done]) => `<div class="act-pill ${done ? "done" : ""}">${name}</div>`).join("")}
+        </div>
+      `;
+    }
+
+    async function loadLadder(forceFresh = false) {
       try {
-        const res = await fetch(WORKER_URL);
+        const endpoint = forceFresh ? `${WORKER_URL}?nocache=1&t=${Date.now()}` : WORKER_URL;
+        const res = await fetch(endpoint);
         const data = await res.json();
+
         const players = (data.players || []).sort((a, b) => {
           const grA = a.hero?.highestSoloRiftCompleted || 0;
           const grB = b.hero?.highestSoloRiftCompleted || 0;
@@ -246,50 +610,135 @@
         const board = document.getElementById("board");
         board.innerHTML = players.map((p, idx) => {
           if (p.error || !p.hero) {
-            return `<div class="card"><div class="tag-bar">${p.battleTag}</div><p style="color:#c66;text-align:center;">${p.error || "Hero not found"}</p></div>`;
+            return `
+              <div class="card">
+                <div class="rank-badge">#${idx + 1}</div>
+                <div class="tag-bar">${p.battleTag}</div>
+                <p style="color:#e07a6c;text-align:center;padding:24px 0;">${p.error || "Hero not found"}</p>
+              </div>
+            `;
           }
+
           const h = p.hero;
+          const stats = h.stats || {};
           const items = h.items || {};
           const activeSkills = (h.skills?.active || []).map(s => s.skill).filter(Boolean);
+          const passiveSkills = (h.skills?.passive || []).map(s => s.skill).filter(Boolean);
           const cubePowers = (h.legendaryPowers || []).filter(Boolean);
+
+          const primaryStat =
+            h.class === "barbarian" || h.class === "crusader" ? ["Strength", stats.strength] :
+            h.class === "demon-hunter" || h.class === "monk" ? ["Dexterity", stats.dexterity] :
+            ["Intelligence", stats.intelligence];
+
+          window[`__items_${idx}`] = items;
 
           return `
             <div class="card ${idx === 0 ? "leader" : ""}">
+              <div class="rank-badge">#${idx + 1} ${idx === 0 ? "• LEADER" : ""}</div>
               <div class="tag-bar">${p.battleTag.replace("-", "#")}</div>
-              <div class="hero-banner">
-                <img class="portrait" src="${portraitUrl(h.class, h.gender)}" alt="${h.class}" />
-                <div class="hero-meta">
-                  <h2>${h.name}</h2>
-                  <span>Level ${h.level} ${h.class.replace("-", " ")} ${h.hardcore ? "• Hardcore" : ""}</span>
+
+              <div class="hero-top">
+                <div class="hero-identity">
+                  <img class="portrait" src="${portraitUrl(h.class, h.gender)}" alt="${h.class}" />
+                  <div>
+                    <div class="hero-name">${h.name}</div>
+                    <div class="hero-sub">Lvl ${h.level} ${h.class.replace("-", " ")} ${h.hardcore ? "• HC" : ""}</div>
+                  </div>
+                </div>
+                <div class="paragon-box">
+                  <div class="paragon-label">PARAGON</div>
+                  <div class="paragon-val">${fmtNum(p.paragonSeason)}</div>
                 </div>
               </div>
 
-              <div class="stats">
-                <div class="paragon">PARAGON: ${(p.paragonSeason || 0).toLocaleString()}</div>
-                <div class="stat-row">HIGHEST SOLO GR <strong>GR ${h.highestSoloRiftCompleted || 0}</strong></div>
-                <div class="stat-row">ELITE KILLS <strong>${(h.kills?.elites || 0).toLocaleString()}</strong></div>
-              </div>
+              <div class="sheet-grid">
+                <div class="paperdoll">
+                  <div class="section-title">EQUIPMENT</div>
+                  <div class="doll-layout">
+                    ${ARMOR_JEWELRY_SLOTS.map(s => {
+                      if (!s.key) return `<div class="slot empty"></div>`;
+                      const item = items[s.key];
+                      if (!item) return `<div class="slot empty"><span class="slot-label">${s.label}</span></div>`;
+                      return `
+                        <div class="slot ${item.displayColor || ""}"
+                          onmouseenter="showItemTooltip(event, window['__items_${idx}']['${s.key}'])"
+                          onmousemove="moveTooltip(event)"
+                          onmouseleave="hideTooltip()">
+                          <img src="${itemIconUrl(item.icon)}" alt="${item.name}" />
+                          <span class="slot-label">${s.label}</span>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                  <div class="weapons-row">
+                    ${WEAPON_SLOTS.map(s => {
+                      const item = items[s.key];
+                      if (!item) return `<div class="slot empty"><span class="slot-label">${s.label}</span></div>`;
+                      return `
+                        <div class="slot ${item.displayColor || ""}"
+                          onmouseenter="showItemTooltip(event, window['__items_${idx}']['${s.key}'])"
+                          onmousemove="moveTooltip(event)"
+                          onmouseleave="hideTooltip()">
+                          <img src="${itemIconUrl(item.icon)}" alt="${item.name}" />
+                          <span class="slot-label">${s.label}</span>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
 
-              <div>
-                <div class="section-title">EQUIPPED GEAR</div>
-                <div class="gear-grid">
-                  ${GEAR_SLOTS.map(slot => {
-                    const item = items[slot];
-                    if (!item) return `<div class="item-slot"></div>`;
-                    return `<div class="item-slot ${item.displayColor || ""}" title="${item.name}">
-                      <img src="${itemIconUrl(item.icon)}" alt="${item.name}" />
-                    </div>`;
-                  }).join("")}
+                <div class="details-col">
+                  <div class="box">
+                    <div class="section-title">ATTRIBUTES &amp; RIFT</div>
+                    <div class="stat-list">
+                      <div class="stat-item"><span>SOLO GR</span><strong>GR ${h.highestSoloRiftCompleted || 0}</strong></div>
+                      <div class="stat-item"><span>DAMAGE</span><strong>${fmtNum(stats.damage)}</strong></div>
+                      <div class="stat-item"><span>TOUGHNESS</span><strong>${fmtNum(stats.toughness)}</strong></div>
+                      <div class="stat-item"><span>LIFE</span><strong>${fmtNum(stats.life)}</strong></div>
+                      <div class="stat-item"><span>${primaryStat[0].toUpperCase()}</span><strong>${fmtNum(primaryStat[1])}</strong></div>
+                      <div class="stat-item"><span>VITALITY</span><strong>${fmtNum(stats.vitality)}</strong></div>
+                    </div>
+                  </div>
+
+                  <div class="box">
+                    <div class="section-title">SLAUGHTER &amp; ACTS</div>
+                    <div class="stat-list">
+                      <div class="stat-item"><span>ELITE KILLS</span><strong>${fmtNum(h.kills?.elites)}</strong></div>
+                      <div class="stat-item"><span>MONSTER KILLS</span><strong>${fmtNum(p.accountKills?.monsters)}</strong></div>
+                    </div>
+                    ${renderActs(h.progression)}
+                  </div>
                 </div>
               </div>
 
-              <div>
-                <div class="section-title">ACTIVE BUILD &amp; CUBE</div>
-                <div class="skills-row">
-                  ${activeSkills.map(s => `<img class="skill-icon" src="${skillIconUrl(s.icon)}" title="${s.name}" alt="${s.name}" />`).join("")}
+              <div class="box">
+                <div class="section-title">ACTIVE &amp; PASSIVE SKILLS</div>
+                <div class="skills-wrap">
+                  ${activeSkills.map(s => `
+                    <img class="skill-icon" src="${skillIconUrl(s.icon)}" alt="${s.name}"
+                      onmouseenter="showSkillTooltip(event, '${s.name.replace(/'/g, "\\'")}', 'Active Skill')"
+                      onmousemove="moveTooltip(event)"
+                      onmouseleave="hideTooltip()" />
+                  `).join("")}
+                  ${passiveSkills.map(s => `
+                    <img class="skill-icon passive" src="${skillIconUrl(s.icon)}" alt="${s.name}"
+                      onmouseenter="showSkillTooltip(event, '${s.name.replace(/'/g, "\\'")}', 'Passive Skill')"
+                      onmousemove="moveTooltip(event)"
+                      onmouseleave="hideTooltip()" />
+                  `).join("")}
                 </div>
+
+                <div class="section-title" style="margin-top:10px;">KANAI'S CUBE</div>
                 <div class="cube-row">
-                  ${cubePowers.map(c => `<div class="cube-slot" title="${c.name}"><img src="${itemIconUrl(c.icon)}" alt="${c.name}" /></div>`).join("")}
+                  ${cubePowers.length ? cubePowers.map(c => `
+                    <div class="cube-slot"
+                      onmouseenter="showSkillTooltip(event, '${c.name.replace(/'/g, "\\'")}', 'Kanai\'s Cube Power')"
+                      onmousemove="moveTooltip(event)"
+                      onmouseleave="hideTooltip()">
+                      <img src="${itemIconUrl(c.icon)}" alt="${c.name}" />
+                    </div>
+                  `).join("") : `<span style="font-size:0.74rem;color:var(--muted);">No cube powers equipped</span>`}
                 </div>
               </div>
             </div>
@@ -297,14 +746,16 @@
         }).join("");
 
         const minsAgo = Math.max(0, Math.floor((Date.now() - data.updatedAt) / 60000));
-        document.getElementById("updated").textContent = `LAST UPDATED: ${minsAgo === 0 ? "JUST NOW" : minsAgo + "m AGO"}`;
+        document.getElementById("updated").textContent =
+          `LAST UPDATED: ${minsAgo === 0 ? "JUST NOW" : minsAgo + "m AGO"}`;
       } catch (err) {
-        document.getElementById("board").innerHTML = `<p style="color:#c66;text-align:center;grid-column:1/-1;">Error loading ladder data. Check Worker deployment.</p>`;
+        document.getElementById("board").innerHTML =
+          `<p style="color:#e07a6c;text-align:center;grid-column:1/-1;">Error loading ladder data. Check Worker deployment.</p>`;
       }
     }
 
     loadLadder();
-    setInterval(loadLadder, 180000);
+    setInterval(() => loadLadder(false), 180000);
   </script>
 </body>
 </html>
