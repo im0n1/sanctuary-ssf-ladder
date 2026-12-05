@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanctuary SSF Ladder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0a09;
+      --card: #161311;
+      --border: #3a2d1f;
+      --gold: #d4af37;
+      --gold-bright: #f5d77f;
+      --blue-glow: #58c4dc;
+      --text: #e6dfd5;
+      --muted: #9a8f82;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #1d1713 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      padding: 28px 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      letter-spacing: 4px;
+      color: var(--blue-glow);
+      text-shadow: 0 0 18px rgba(88, 196, 220, 0.45);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .card {
+      background: linear-gradient(180deg, #1d1815 0%, var(--card) 100%);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.75), inset 0 0 20px rgba(212,175,55,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card.leader {
+      border-color: var(--gold);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+    }
+    .tag-bar {
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 1.5px;
+      color: var(--gold-bright);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .hero-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0,0,0,0.35);
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #292017;
+    }
+    .portrait {
+      width: 58px;
+      height: 58px;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+      object-fit: cover;
+      background: #000;
+    }
+    .hero-meta h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+    .hero-meta span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: capitalize;
+    }
+    .stats {
+      text-align: center;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid #292017;
+      border-radius: 6px;
+      padding: 12px 8px;
+    }
+    .paragon {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+    .stat-row {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .stat-row strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .item-slot {
+      aspect-ratio: 1 / 1;
+      background: #0e0c0a;
+      border: 1px solid #33271b;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .item-slot.green { border-color: #2e8b3c; box-shadow: inset 0 0 8px rgba(46,139,60,0.45); }
+    .item-slot.orange { border-color: #c86d1f; box-shadow: inset 0 0 8px rgba(200,109,31,0.45); }
+    .item-slot img { width: 88%; height: 88%; object-fit: contain; }
+    .skills-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .skill-icon {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      background: #000;
+    }
+    .cube-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .cube-slot {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #4d6b8a;
+      border-radius: 4px;
+      background: #10161d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cube-slot img { width: 85%; height: 85%; object-fit: contain; }
+    footer {
+      max-width: 1440px;
+      margin: 20px auto 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    button {
+      background: #1e1813;
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+    }
+    button:hover { background: #2d241c; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SANCTUARY SSF LADDER</h1>
+  </header>
+
+  <main id="board" class="grid">
+    <p style="text-align:center; grid-column: 1/-1; color: var(--muted);">Summoning heroes from Sanctuary...</p>
+  </main>
+
+  <footer>
+    <span id="updated">LAST UPDATED: --</span>
+    <button onclick="loadLadder()">↻ REFRESH</button>
+  </footer>
+
+  <script>
+    const WORKER_URL = "https://d3-ssf-api.rayjncardona.workers.dev";
+    const GEAR_SLOTS = [
+      "head", "shoulders", "neck", "torso", "hands",
+      "bracers", "waist", "legs", "feet", "leftFinger",
+      "rightFinger", "mainHand", "offHand"
+    ];
+
+    function portraitUrl(heroClass, gender) {
+      const slug = (heroClass || "barbarian").replace("-", "");
+      const g = gender === 1 ? "female" : "male";
+      return `https://blzmedia-a.akamaihd.net/d3/icons/portraits/64/${slug}_${g}.png`;
+    }
+
+    function itemIconUrl(icon) {
+      return `https://blzmedia-a.akamaihd.net/d3/icons/items/large/${icon}.png`;
+    }
+
+    function skillIconUrl(icon) {
+      return `https://blzmedia-a.akamaihd.net/d3/icons/skills/64/${icon}.png`;
+    }
+
+    async function loadLadder() {
+      try {
+        const res = await fetch(WORKER_URL);
+        const data = await res.json();
+        const players = (data.players || []).sort((a, b) => {
+          const grA = a.hero?.highestSoloRiftCompleted || 0;
+          const grB = b.hero?.highestSoloRiftCompleted || 0;
+          if (grB !== grA) return grB - grA;
+          return (b.paragonSeason || 0) - (a.paragonSeason || 0);
+        });
+
+        const board = document.getElementById("board");
+        board.innerHTML = players.map((p, idx) => {
+          if (p.error || !p.hero) {
+            return `<div class="card"><div class="tag-bar">${p.battleTag}</div><p style="color:#c66;text-align:center;">${p.error || "Hero not found"}</p></div>`;
+          }
+          const h = p.hero;
+          const items = h.items || {};
+          const activeSkills = (h.skills?.active || []).map(s => s.skill).filter(Boolean);
+          const cubePowers = (h.legendaryPowers || []).filter(Boolean);
+
+          return `
+            <div class="card ${idx === 0 ? "leader" : ""}">
+              <div class="tag-bar">${p.battleTag.replace("-", "#")}</div>
+              <div class="hero-banner">
+                <img class="portrait" src="${portraitUrl(h.class, h.gender)}" alt="${h.class}" />
+                <div class="hero-meta">
+                  <h2>${h.name}</h2>
+                  <span>Level ${h.level} ${h.class.replace("-", " ")} ${h.hardcore ? "• Hardcore" : ""}</span>
+                </div>
+              </div>
+
+              <div class="stats">
+                <div class="paragon">PARAGON: ${(p.paragonSeason || 0).toLocaleString()}</div>
+                <div class="stat-row">HIGHEST SOLO GR <strong>GR ${h.highestSoloRiftCompleted || 0}</strong></div>
+                <div class="stat-row">ELITE KILLS <strong>${(h.kills?.elites || 0).toLocaleString()}</strong></div>
+              </div>
+
+              <div>
+                <div class="section-title">EQUIPPED GEAR</div>
+                <div class="gear-grid">
+                  ${GEAR_SLOTS.map(slot => {
+                    const item = items[slot];
+                    if (!item) return `<div class="item-slot"></div>`;
+                    return `<div class="item-slot ${item.displayColor || ""}" title="${item.name}">
+                      <img src="${itemIconUrl(item.icon)}" alt="${item.name}" />
+                    </div>`;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div>
+                <div class="section-title">ACTIVE BUILD &amp; CUBE</div>
+                <div class="skills-row">
+                  ${activeSkills.map(s => `<img class="skill-icon" src="${skillIconUrl(s.icon)}" title="${s.name}" alt="${s.name}" />`).join("")}
+                </div>
+                <div class="cube-row">
+                  ${cubePowers.map(c => `<div class="cube-slot" title="${c.name}"><img src="${itemIconUrl(c.icon)}" alt="${c.name}" /></div>`).join("")}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const minsAgo = Math.max(0, Math.floor((Date.now() - data.updatedAt) / 60000));
+        document.getElementById("updated").textContent = `LAST UPDATED: ${minsAgo === 0 ? "JUST NOW" : minsAgo + "m AGO"}`;
+      } catch (err) {
+        document.getElementById("board").innerHTML = `<p style="color:#c66;text-align:center;grid-column:1/-1;">Error loading ladder data. Check Worker deployment.</p>`;
+      }
+    }
+
+    loadLadder();
+    setInterval(loadLadder, 180000);
+  </script>
+</body>
+</html>
